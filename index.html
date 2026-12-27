@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tạp chí Sắc Nghi</title>
+<meta name="claude:search" content="Bản mẫu website tạp chí điện tử văn hóa Sắc Nghi về tín ngưỡng, nghi lễ và lễ hội Việt Nam. Người xem duyệt trang chủ với tiêu điểm, tin mới nhất, đọc nhiều, lịch lễ hội, các khối chuyên mục có chuyên mục con, chuyên đề, multimedia và ấn phẩm, cùng trang chuyên mục có bộ lọc và trang bài viết đọc dài. Giao diện nền kem với các mảng xanh lá, vàng nghệ, xanh lam đậm và đỏ son, họa tiết mây truyền thống và logo dấu triện. Giống một tạp chí số, e-magazine hay trang báo văn hóa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="may" viewBox="0 0 120 60"><path d="M8 52c-8 0-8-14 2-14 0-12 16-16 22-6 4-14 26-16 30-2 6-10 24-6 22 6 12-4 22 6 14 16z"/><path d="M26 46c0-6 8-8 10-2s-4 8-6 4M56 40c0-8 12-10 14-2s-6 10-8 4M86 44c0-6 8-6 8 0" fill="none" stroke="var(--c2,#f7eedb)" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="trien" viewBox="0 0 80 80"><rect x="2" y="2" width="76" height="76" rx="10" fill="#8e0e0e"/><rect x="8" y="8" width="64" height="64" rx="5" fill="none" stroke="#f7eedb" stroke-width="2.5"/><text x="40" y="36" text-anchor="middle" font-family="Noto Serif,serif" font-weight="700" font-size="19" fill="#f7eedb">SẮC</text><text x="40" y="60" text-anchor="middle" font-family="Noto Serif,serif" font-weight="700" font-size="19" fill="#f7eedb">NGHI</text><circle cx="66" cy="14" r="3" fill="#f6ad1a"/></symbol>
+</svg>
+
+<!-- HEADER -->
+<header>
+  <div class="util"><div class="wrap">
+    <span>Dương lịch <b id="dDuong">Thứ Hai, 21/12/2026</b></span>
+    <span>Âm lịch <b id="dAm">13 tháng Mười Một, Bính Ngọ</b></span>
+    <span class="sp"></span>
+    <button id="bLich" type="button">Lịch lễ hội</button>
+    <button id="bTim" type="button">Tìm kiếm</button>
+  </div></div>
+  <div class="mast"><div class="wrap">
+    <a class="logo" href="#home" aria-label="Sắc Nghi, về trang chủ"><svg><use href="#trien"/></svg><span><strong>Sắc Nghi</strong><small>Tạp chí điện tử về tín ngưỡng &amp; nghi lễ Việt</small></span></a>
+    <span class="sp"></span>
+    <form class="srch" id="fTim1" role="search"><input id="q1" placeholder="Tìm bài, lễ hội, di tích…" aria-label="Tìm kiếm"><button aria-label="Tìm">⌕</button></form>
+    <button class="burger" id="burger" type="button" aria-expanded="false">Chuyên mục</button>
+  </div></div>
+  <div class="drop" id="drop"><div class="wrap">
+    <form class="srch" id="fTim2" role="search"><input id="q2" placeholder="Gõ từ khóa: Táo quân, đình làng, hầu đồng…" aria-label="Tìm nhanh"><button aria-label="Tìm">⌕</button></form>
+    <ul id="sres"></ul>
+  </div></div>
+  <nav class="menu" id="menu" aria-label="Chuyên mục"><ul class="wrap" id="menuList"></ul></nav>
+  <div class="evstrip"><div class="wrap"><b>Sự kiện:</b><span id="evStrip"></span></div></div>
+</header>
+
+<main id="view"></main>
+
+<!-- FOOTER -->
+<footer>
+  <svg class="cl" viewBox="0 0 120 60" aria-hidden="true"><use href="#may"/></svg>
+  <div class="wrap">
+    <div>
+      <div class="lg"><svg><use href="#trien"/></svg><strong>Sắc Nghi</strong></div>
+      <p>Tạp chí điện tử về tín ngưỡng, nghi lễ và lễ hội Việt.</p>
+      <p>Cơ quan chủ quản: …</p>
+      <p>Đơn vị thực hiện: …</p>
+      <p>Tổng biên tập: …</p>
+      <p>Phó Tổng biên tập: …</p>
+      <p>Giấy phép hoạt động báo chí điện tử số …/GP-BTTTT, cấp ngày …</p>
+    </div>
+    <div><h4>Sơ đồ trang</h4><ul id="sitemap"></ul></div>
+    <div><h4>Tòa soạn</h4><ul>
+      <li>Địa chỉ: …</li>
+      <li>Điện thoại: …</li>
+      <li>Hotline: …</li>
+      <li>Email tòa soạn: …</li>
+      <li>Email nhận bài: …</li>
+    </ul>
+    <h4 style="margin-top:18px">Quy chuẩn đạo đức &amp; bản quyền</h4><ul>
+      <li>Nguyên tắc sử dụng hình ảnh tại di tích, cơ sở thờ tự</li>
+      <li>Trích dẫn tư liệu Hán Nôm, văn bia, thần tích</li>
+      <li>Ứng xử với nội dung tín ngưỡng, tâm linh</li>
+      <li>Bản quyền ảnh, video và tư liệu cộng tác</li>
+    </ul></div>
+    <div><h4>Kênh truyền thông</h4><div class="soc"><a href="#home">Facebook</a><a href="#home">YouTube</a><a href="#home">TikTok</a><a href="#home">Podcast</a><a href="#home">Zalo OA</a></div>
+    <h4 style="margin-top:18px">Liên hệ</h4><div class="soc"><a href="#home">Thông tin tòa soạn</a><a href="#home">Gửi tin bài</a><a href="#home">Liên hệ quảng cáo</a></div></div>
+  </div>
+  <div class="wrap bot">© 2026 Tạp chí Sắc Nghi. Ghi rõ nguồn “Tạp chí Sắc Nghi” khi phát hành lại nội dung.</div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

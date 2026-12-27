@@ -1,0 +1,308 @@
+﻿<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Xăm ngày mới · Sắc Nghi</title><style>
+*{box-sizing:border-box}body{margin:0;padding:clamp(8px,3vw,32px);background:#f2e7d1;display:grid;place-items:center;min-height:100svh}
+.activity{width:min(100%,720px)}button{margin:3px}.xamFoot{margin-bottom:0}
+.beforePrayer button,.dailySN button{cursor:pointer;font:600 15px/1.4 var(--sans);padding:11px 17px;background:transparent;border:1px solid #b58c50;border-radius:7px;color:inherit}
+.dailySN{max-width:630px;margin:0 auto;text-align:center}
+.activity .playBox[data-play="46"]{background:radial-gradient(ellipse farthest-corner,#fffdf6,#f7eacf);color:#342419;border:5px double #ae8041;padding:clamp(18px,3vw,40px)}
+.dailySN svg,.dailySN img{display:block;margin:auto}
+.dailySN h1,.dailySN h2{font:600 clamp(32px,4vw,50px)/1.15 var(--serif);color:#8b1a1a;margin:16px 0}
+.dailySN button[data-card-draw],.dailySN button[data-card-copy]{color:#fff;background:#8b1a1a}
+.dailySN button:hover{background:#6d1d15;color:white}
+.dailySN .xamFoot{font:14px/1.5 var(--sans);color:#745236}
+.xamLeaf{padding:26px clamp(14px,4vw,48px);border:1px solid #c69c54;background:#fffcf5;border-radius:4px;margin:22px 0;font:21px/1.6 var(--serif)}
+.xamLeaf em{display:block;border-top:1px solid #d2b47f;color:#7f301c;padding-top:18px}
+.xamLeaf small{color:#932722}
+
+/* Xăm ngày mới */
+.dailySN .intentSN{font:italic 19px/1.45 var(--serif);margin:8px auto;color:#70411e}
+.sceneSN{position:relative;isolation:isolate;width:min(100%,310px);margin:0 auto 8px;display:grid;place-items:center}
+.sceneSN:before,.sceneSN:after{content:"";position:absolute;inset:5% 10%;border-radius:50%;border:1px solid #c090493d;z-index:-1}
+.sceneSN:before{background:radial-gradient(circle,#ffda82a1,transparent 72%);outline:1px solid #be87382b;outline-offset:6px}
+.sceneSN:after{inset:10% 15%;border-style:dashed}
+.dailySN button.jarSN,.dailySN button.jarSN:hover{margin:0;padding:0;border:none;background:none;box-shadow:none;width:72%;touch-action:manipulation;user-select:none;-webkit-touch-callout:none}
+.jarSN svg{width:100%;height:auto;transform-origin:50% 86%}
+.dailySN .optionsSN button{font-size:14px;padding:7px 10px;margin:4px;border:none;text-decoration:underline;text-underline-offset:4px}
+.dailySN [data-card-draw]{min-width:180px;letter-spacing:.03em}
+.chosenSN .jarSN{opacity:.22;filter:blur(2px);transition:opacity .4s}
+.stickSN{position:absolute;top:4%;height:91%;width:48px;border:2px solid #ad702b;border-radius:23px 23px 6px 6px;background:linear-gradient(#9c2219 0 24%,transparent 24%),repeating-linear-gradient(88deg,#aa612617 0 1px,transparent 2px 5px),linear-gradient(90deg,#db983f,#ffe4ac 28%,#ebbc71 88%,#bf7a29);box-shadow:4px 8px 12px #70300038,inset 0 0 0 3px #ffdc905e;color:#982f16}
+.stickSN b{display:grid;place-items:center;height:24%;color:#fff3c9;font:600 22px var(--serif)}
+.stickSN span{display:block;margin-top:25%;font-size:30px}
+.dailySN .xamLeaf{position:relative;background:linear-gradient(90deg,#d4ae622e,transparent 12% 88%,#d4ae622e),#fff9e9;box-shadow:0 6px 20px #8a531521;outline-offset:6px}
+.dailySN .xamLeaf:before,.dailySN .xamLeaf:after{content:"";position:absolute;left:-2%;width:104%;height:12px;top:-6px;background:linear-gradient(#663219,#cf974c 35%,#753312 85%);border-radius:6px;box-shadow:0 2px 3px #78320940}
+.dailySN .xamLeaf:after{top:auto;bottom:-6px}
+@media(prefers-reduced-motion:no-preference){
+ .castingSN .jarSN svg{animation:rockJarSN .28s ease-in-out 4}
+ .castingSN .bambooSN{animation:rattleSN .14s var(--delay) alternate 8}
+ .stickSN{animation:riseStickSN .7s cubic-bezier(.22,.8,.25,1) both}
+ .dailySN .xamLeaf{animation:scrollLeafSN .68s ease-out}
+}
+@keyframes rockJarSN{25%{transform:rotate(-11deg) translateY(-4px)}75%{transform:rotate(11deg) translateY(-7px)}}
+@keyframes rattleSN{to{translate:3px -11px}}
+@keyframes riseStickSN{from{opacity:0;transform:translateY(27%) scale(.48) rotate(12deg)}65%{transform:translateY(-5%) rotate(-3deg)}}
+@keyframes scrollLeafSN{from{clip-path:inset(0 -6% 99%)}to{clip-path:inset(-8% -6% -8%)}}
+.dailySN .optionsSN button:not(:hover){color:#774426;background:transparent}
+.dailySN .jarSN:disabled{opacity:1}
+.dailySN .chosenSN .jarSN:disabled{opacity:.22}
+.dailySN .stickSN[hidden]{display:none}
+.dailySN .stickSN b{letter-spacing:0}
+
+
+/* Keep Vietnamese vowels and accents in one typeface. */
+.dailySN{
+ --serif:"Times New Roman","Noto Serif","Liberation Serif",serif;
+ --sans:Arial,"Noto Sans","Liberation Sans",sans-serif;
+ font-family:var(--serif);
+}
+.dailySN h1,.dailySN h2{font-family:var(--serif);line-height:1.3;font-weight:700}
+.dailySN .intentSN,.dailySN .xamLeaf,.dailySN .xamLeaf :is(p,em,small){font-family:var(--serif);line-height:1.6}
+.dailySN button,.dailySN .xamFoot{font-family:var(--sans);line-height:1.5}
+.dailySN .stickSN b{font:700 22px/1.3 var(--serif)}
+
+/* Xăm ngày mới: keep the masthead and jar within the reading area. */
+.activity:has(.dailySN){padding-block:clamp(8px,2svh,20px)}
+.activity .playBox[data-play="46"]:has(.dailySN){
+ max-width:590px;margin:0 auto;padding:clamp(14px,2.4svh,26px) clamp(12px,3vw,32px);
+ border-radius:14px;border-color:#9e552b;box-shadow:0 8px 24px #64341b12
+}
+.dailySN{font-size:18px;line-height:1.5;letter-spacing:normal;text-align:center;text-wrap:pretty}
+.dailySN>img[alt]{width:clamp(58px,10svh,88px);height:auto;max-height:58px;object-fit:contain;margin:0 auto}
+.dailySN h1,.dailySN .xamLeaf h2{font:700 clamp(28px,5svh,40px)/1.28 var(--serif);letter-spacing:normal;margin:5px 0;color:#89231b;text-wrap:balance}
+.dailySN .intentSN{font:italic 18px/1.45 var(--serif);margin:4px 0 10px;text-wrap:balance}
+.dailySN .sceneSN{width:min(100%,clamp(184px,38svh,300px));margin:4px auto 10px}
+.dailySN button.jarSN{display:block;margin:auto;position:relative}
+.dailySN button.jarSN svg{width:100%;overflow:visible}
+.dailySN .stickSN{left:50%;margin-left:-23px;width:46px;top:1%;height:96%;pointer-events:none}
+.dailySN .stickSN b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.dailySN .chosenSN .jarSN:disabled{opacity:.48;filter:blur(1px)}
+.dailySN button:not(.jarSN){font:600 15px/1.4 var(--sans);margin:3px;padding:10px 15px;letter-spacing:normal}
+.dailySN button[data-card-draw]{min-width:min(212px,100%);background:linear-gradient(#a12c20,#821d16);border:1px solid #bb8c4b;box-shadow:0 3px 7px #622e1526}
+.dailySN button[data-card-draw]:hover{background:#711e15}
+.dailySN .optionsSN button{font-size:14px;padding:6px 10px}
+.dailySN .xamFoot{font:14px/1.45 var(--sans);margin:8px auto 0;text-wrap:balance}
+.dailySN .xamLeaf{padding:clamp(14px,2.6svh,28px) 5%;margin:18px auto;text-align:center}
+.dailySN .xamLeaf small{display:inline-block;font:600 14px/1.5 var(--sans);padding:3px 13px;border:1px solid #cdb078;border-radius:25px}
+.dailySN .xamLeaf p,.dailySN .xamLeaf em{font:normal 19px/1.5 var(--serif);text-align:center;text-wrap:balance;margin:9px 0;letter-spacing:normal}
+.dailySN .xamLeaf em{font-style:italic;padding-top:10px;margin-bottom:0}
+.dailySN .xamLeaf em span{font:600 14px/1.5 var(--sans);display:block;margin-bottom:3px}
+.dailySN>p:has([data-card-back]){margin:0}
+.dailySN button[data-card-back]:not(:hover){background:transparent;color:#78341f;border-color:transparent;text-decoration:underline;text-underline-offset:4px}
+@media(max-height:680px){
+ .dailySN .sceneSN{width:clamp(165px,33svh,217px)}
+ .dailySN>img[alt]{width:54px}
+ .dailySN .xamFoot,.dailySN .intentSN{margin:3px auto}
+ .dailySN .xamLeaf{margin:12px auto;padding-block:10px}
+}
+@media(max-width:520px){
+ .dailySN button:not(.jarSN){font-size:14px;padding:10px 8px;margin:2px}
+ .dailySN .xamLeaf p,.dailySN .xamLeaf em{font-size:18px}
+ .dailySN .xamFoot{font-size:13px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .dailySN .stickSN{animation:liftBambooSN .75s cubic-bezier(.2,.72,.24,1) both}
+ @keyframes liftBambooSN{0%{opacity:0;transform:translateY(23%) scale(.42) rotate(8deg)}42%{opacity:1;transform:translateY(-13%) scale(.75) rotate(-4deg)}100%{transform:none}}
+}
+
+.exploring main:has(.dailySN),body:has(main.playBox>.dailySN){background:#fbf4e5 url("assets/xam-song-nui.webp") center / 100% 100% no-repeat}
+.activity .playBox[data-play="46"]:has(.dailySN){
+ background:linear-gradient(#fffaf0c9,#fff9e8ab),url("assets/xam-song-nui.webp") center / 100% 100%;
+ box-shadow:0 8px 26px #7745181f,inset 0 0 30px #cf994320
+}
+.deskGrid a[data-act="the"] .deskImage{background:#faedce url("assets/xam-song-nui.webp") center/100% 100%}
+.deskGrid a[data-act="the"] .deskImage img{object-fit:contain;padding:6px}
+@media(max-width:520px){
+ body:has(.dailySN) .exitBar{gap:5px;font-size:13px}
+ body:has(.dailySN) .exitBar button{padding-inline:12px;font-size:13px}
+ .activity .playBox[data-play="46"]:has(.dailySN){padding-inline:10px}
+ .dailySN .intentSN{min-height:2.9em}
+ .dailySN .xamLeaf{padding-inline:4%}
+}
+</style><body><div class="activity"><main class="playBox" data-play="46"></main></div><script>const main=document.querySelector('main'),tr=v=>v,esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;'),interact={cards:[["01","An nhiên","Mong bạn có một ngày đủ bình yên để nhận ra những điều tốt đẹp vẫn đang hiện diện.","Hãy dành một chút thời gian cho chính mình."],["02","Tâm an","Khi lòng mình bình lặng, những chuyện tưởng chừng rất lớn đôi khi cũng trở nên nhỏ bé.","Đừng vội phản ứng trước mọi điều."],["03","Hỷ sự","Hãy dành chỗ trong ngày hôm nay cho những niềm vui bất ngờ.","Thử đón nhận một điều mới mẻ."],["04","Như ý","Mong những điều bạn đang vun đắp từng ngày dần trở thành hiện thực.","Tiếp tục làm tốt phần việc của mình."],["05","Cát tường","Một lời chúc lành gửi đến bạn và những người bạn yêu thương.","Gửi lời chúc tốt đẹp đến một người thân."],["06","Thuận hòa","Mong những cuộc gặp hôm nay mang đến sự thấu hiểu thay vì những bất đồng.","Hãy lắng nghe trước khi kết luận."],["07","Vô ưu","Có những chuyện không nhất thiết phải mang theo sang ngày mai.","Cho phép mình buông bớt một nỗi lo."],["08","Phúc lành","Hạnh phúc đôi khi chỉ là một bữa cơm ngon, một giấc ngủ sâu và người thân vẫn khỏe mạnh.","Trân trọng những điều bình dị."],["09","Nắng mới","Dù hôm qua thế nào, hôm nay vẫn là một trang mới.","Bắt đầu lại bằng một việc nhỏ."],["10","Tâm sáng","Mong bạn giữ được sự tử tế, kể cả trong những ngày không dễ dàng.","Đừng để một ngày khó khăn làm mình đánh mất lòng tốt."],["11","Khai lối","Nếu con đường quen thuộc không còn phù hợp, bạn có thể thử một hướng khác.","Cho bản thân cơ hội thay đổi."],["12","Đón gió","Bạn không thể quyết định hướng gió, nhưng có thể điều chỉnh cánh buồm.","Tập trung vào điều mình có thể chủ động."],["13","Gieo mầm","Những việc nhỏ hôm nay có thể là khởi đầu của một điều lớn hơn.","Bắt đầu từ một việc bạn vẫn trì hoãn."],["14","Khởi hành","Không nhất thiết phải biết hết mọi câu trả lời mới có thể bắt đầu.","Cứ bắt đầu rồi từng bước tìm hướng đi."],["15","Đúng thời","Mỗi loài hoa có một mùa nở. Bạn cũng có nhịp điệu của riêng mình.","Đừng so sánh tiến độ của mình với người khác."],["16","Bước nhỏ","Tiến thêm một bước vẫn tốt hơn đứng yên vì sợ chưa hoàn hảo.","Chọn một việc nhỏ để hoàn thành."],["17","Mở cửa","Hãy thử nói lời chào với một cơ hội mà trước đây bạn chưa từng nghĩ tới.","Đừng vội từ chối điều mới mẻ."],["18","Vươn xa","Đừng để những giới hạn của ngày hôm qua quyết định mọi lựa chọn hôm nay.","Thử đặt cho mình một mục tiêu mới."],["19","Chuyển mình","Thay đổi kế hoạch không có nghĩa là từ bỏ mục tiêu.","Linh hoạt khi cần, kiên định với điều quan trọng."],["20","Bền chí","Điều đáng quý không chỉ là nơi bạn đến, mà còn là những gì bạn học được trên đường đi.","Tiếp tục cố gắng, kể cả khi tiến độ chậm."],["21","Hữu duyên","Mỗi cuộc gặp đều có thể mang đến một câu chuyện đáng nhớ.","Mở lòng với những kết nối chân thành."],["22","Đồng hành","Có người cùng đi là điều đáng quý. Biết tự bước đi cũng là một niềm tự hào.","Trân trọng người bên cạnh và cả chính mình."],["23","Tri kỷ","Hãy trân trọng những người mà trước mặt họ, bạn có thể là chính mình.","Gửi lời hỏi thăm đến một người bạn quý mến."],["24","Duyên lành","Một mối quan hệ tốt đẹp được vun đắp bằng sự chân thành từ cả hai phía.","Đừng để sự quan tâm chỉ đến từ một người."],["25","Thương nhau","Đừng đợi một dịp đặc biệt mới nói lời yêu thương.","Hãy nói lời thương khi còn có thể."],["26","Tùy duyên","Không phải mọi người bước vào cuộc đời bạn đều cần ở lại mãi mãi.","Học cách trân trọng cả những cuộc chia tay."],["27","Gần nhau","Một cuộc gọi ngắn đôi khi có thể làm ấm lòng người ở rất xa.","Chủ động kết nối với người thân."],["28","Lắng nghe","Có những người không cần lời khuyên, họ chỉ cần được lắng nghe.","Hãy dành thời gian nghe người khác nói."],["29","Bao dung","Tha thứ là một lựa chọn. Giữ khoảng cách khi cần thiết cũng vậy.","Bao dung nhưng đừng quên ranh giới của mình."],["30","Nhớ nhà","Đi xa đến đâu, một mùi hương quen thuộc vẫn có thể đưa bạn trở về tuổi thơ.","Dành một chút thời gian cho gia đình."],["31","Biết đủ","Không phải có thêm mới là hạnh phúc. Đôi khi, nhận ra mình đang có gì cũng đủ vui.","Nhìn lại những điều mình đang có."],["32","Buông nhẹ","Không phải chuyện gì cũng cần một lời giải thích cuối cùng.","Đừng cố tìm câu trả lời cho mọi điều."],["33","Tĩnh tâm","Nước đục cần thời gian để lắng. Những quyết định quan trọng cũng vậy.","Bình tĩnh trước khi lựa chọn."],["34","Vô thường","Niềm vui và nỗi buồn đều có thể đổi thay. Hãy trân trọng hiện tại.","Sống trọn vẹn với khoảnh khắc này."],["35","Nhìn lại","Có thể bạn chưa đi xa như mong muốn, nhưng hãy nhớ mình đã đi được bao xa.","Ghi nhận những nỗ lực của bản thân."],["36","Tự tại","Bạn không cần được tất cả mọi người yêu thích để sống một cuộc đời có ý nghĩa.","Đừng sống chỉ để làm hài lòng người khác."],["37","Chậm rãi","Đi chậm đôi khi giúp ta nhìn thấy những điều đã bỏ lỡ.","Cho mình một nhịp nghỉ."],["38","Chân thành","Một lời thật lòng có giá trị hơn nhiều lời hoa mỹ.","Nói điều mình thực sự nghĩ bằng sự tử tế."],["39","Đổi góc","Cùng một sự việc, nhìn từ một phía khác có thể mở ra một cách hiểu mới.","Thử nhìn vấn đề từ góc nhìn khác."],["40","Vững lòng","Bạn có thể không kiểm soát được hoàn cảnh, nhưng vẫn có thể lựa chọn cách ứng xử.","Tập trung vào điều mình có thể thay đổi."],["41","Lộc ăn","Việc lớn tính sau. Trước tiên, hãy ăn một bữa thật ngon.","Đừng bỏ quên một bữa ăn tử tế."],["42","Lộc ngủ","Có những vấn đề nên được xem xét lại sau một giấc ngủ đủ.","Nghỉ ngơi cũng là một việc cần làm."],["43","Lộc ví","Không mua một món đồ không cần thiết cũng là một cách giữ lộc.","Nghĩ thêm một lần trước khi bấm đặt hàng."],["44","Khai bút","Công việc sẽ không tự hoàn thành chỉ vì bạn đã nghĩ về nó rất nhiều.","Bắt tay vào làm thay vì chỉ lên kế hoạch."],["45","Bớt nghĩ","Có những chuyện chưa xảy ra nhưng bạn đã tưởng tượng đủ mười tập phim.","Đừng tự viết thêm những kịch bản chưa có thật."],["46","Giữ sức","Đừng cố gánh cả thế giới khi hôm nay bạn còn chưa ăn sáng.","Chăm sóc mình trước khi lo cho mọi người."],["47","Tắt máy","Thế giới vẫn tiếp tục vận hành nếu bạn rời điện thoại một lúc.","Thử rời màn hình trong một khoảng thời gian."],["48","Nghỉ tay","Không phải ngày nghỉ nào cũng cần biến thành một ngày làm việc hiệu quả.","Cho phép mình được nghỉ ngơi."],["49","Khẩu phúc","Một món ăn yêu thích đôi khi là niềm vui giản dị nhất trong ngày.","Tự thưởng một món ăn mình thích."],["50","Bớt nóng","Trước khi gửi một tin nhắn lúc đang giận, hãy uống một cốc nước.","Bình tĩnh rồi hãy trả lời."],["51","Nhớ nguồn","Uống nước nhớ nguồn. Đừng quên những người đã góp phần tạo nên hành trình của bạn.","Dành một lời cảm ơn cho người đã giúp đỡ mình."],["52","Gieo thiện","Một hành động tử tế dù nhỏ vẫn có thể làm ngày của ai đó tốt đẹp hơn.","Làm một việc tốt mà không cần chờ được đáp lại."],["53","Giữ nếp","Sống hiện đại không có nghĩa là phải bỏ lại mọi điều thuộc về truyền thống.","Tìm hiểu và gìn giữ một nét đẹp trong gia đình."],["54","Hương nhà","Có những ký ức được lưu giữ bằng mùi hương, tiếng nói và những bữa cơm gia đình.","Nhớ về một điều thân thuộc trong mái nhà mình."],["55","Nghĩa tình","Lá lành đùm lá rách. Sự sẻ chia làm cho cộng đồng trở nên ấm áp hơn.","Chia sẻ trong khả năng của mình."],["56","Kính nhường","Tôn trọng người khác không đồng nghĩa với việc phải từ bỏ chính kiến của mình.","Giữ sự tôn trọng trong cả những bất đồng."],["57","Lời đẹp","Lời nói chẳng mất tiền mua. Hãy chọn cách nói khiến người khác cảm thấy được tôn trọng.","Cân nhắc lời nói trước khi cất lời."],["58","Gốc rễ","Cây có cội, nước có nguồn. Hiểu về nguồn cội cũng là một cách hiểu về mình.","Tìm hiểu thêm một câu chuyện về gia đình, quê hương."],["59","Nếp nhà","Những giá trị tốt đẹp của gia đình được gìn giữ bằng hành động mỗi ngày.","Góp một việc nhỏ để giữ gìn nếp nhà."],["60","Trao truyền","Một câu chuyện của ông bà hôm nay có thể trở thành ký ức quý giá của thế hệ mai sau.","Hỏi người lớn tuổi trong nhà về một kỷ niệm xưa."]]}
+const readerMemory=new Map();
+function readLocal(k,fallback){
+ if(readerMemory.has(k))return readerMemory.get(k);
+ try{return JSON.parse(localStorage.getItem(k))??fallback}catch{return fallback}
+}
+function setLocal(k,value){
+ readerMemory.set(k,value);
+ try{localStorage.setItem(k,JSON.stringify(value));return true}catch{return false}
+}
+function saveSeasonFile(name,type,content){
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(new Blob([content],{type}))
+ link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000)
+}
+async function copySN(s,b){
+ try{await navigator.clipboard.writeText(s);b.textContent=tr('Đã chép','Copied')}
+ catch{const a=document.createElement('textarea');a.readOnly=true;a.value=s;b.after(a);a.select();if(document.execCommand('copy')){b.textContent=tr('Đã chép','Copied');a.remove()}}
+}
+function cardDate(){return new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Ho_Chi_Minh'})}
+const groupSN=i=>[tr('Bình an','Peace'),tr('Hành trình','Journeys'),tr('Kết nối','Connections'),tr('Chiêm nghiệm','Reflection'),tr('Đời sống','Everyday life'),tr('Nếp Việt','Vietnamese customs')][Math.floor(i/10)]
+function dailySN(start=false){
+ const saved=todayStickSN()
+ const i=!start&&saved.date===cardDate()?saved.index:null
+ const art=`<svg viewBox="0 0 260 280" width="215" aria-hidden="true"><defs><linearGradient id="lacquer"><stop stop-color="#541613"/><stop offset=".35" stop-color="#a82b1b"/><stop offset=".83" stop-color="#7c1b15"/><stop offset="1" stop-color="#3e100b"/></linearGradient></defs><ellipse cx="130" cy="252" rx="94" ry="11" fill="#68361222"/><ellipse cx="130" cy="116" rx="69" ry="21" fill="#3e110b"/>${[3,-21,20,11,-15,16,-10,-3,7].map((r,j)=>`<g class="bambooSN" style="--delay:-${j*37}ms" transform="rotate(${r} 130 200) translate(${100+j*6} ${12+j%3*10})"><rect width="14" height="159" rx="3" fill="#e2b16a" stroke="#9f682d"/><path d="M1 6h12v18H1Z" fill="#a7311d"/><path d="M5 32v45m4-42v22" stroke="#ad7033"/></g>`).join('')}<path d="M61 115Q130 152 199 115L189 237Q130 269 71 237Z" fill="url(#lacquer)" stroke="#4f1e11"/><path d="M62 125Q130 163 198 125M71 228Q130 258 189 228" fill="none" stroke="#d9aa58" stroke-width="4"/><g transform="translate(130 190)" fill="none" stroke="#e5b85e" stroke-width="1.5"><circle r="37"/><circle r="32"/>${Array.from({length:10},(_,n)=>`<path transform="rotate(${36*n})" d="M0 0Q-18-12 0-28Q18-12 0 0Z"/>`).join('')}</g></svg>`
+ const card=i==null?null:interact.cards[i]
+ const again=saved.date===cardDate()
+ const draw=again?tr('Xem lại thẻ hôm nay','View today’s card'):tr('Xin một thẻ','Draw a card')
+ const motion=!again && window.isSecureContext && window.DeviceMotionEvent && navigator.maxTouchPoints>0
+ return `<div class="dailySN" data-daily="${i??''}">
+ <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTAgMTU4IiBmaWxsPSIjODEyODFmIj4KICA8dGl0bGU+U+G6r2MgTmdoaTwvdGl0bGU+CiAgPCEtLSBTIGFuZCB0aGUgbG93IHN3ZWVwIGFjcm9zcyB0aGUgTiAtLT4KICA8cGF0aCBkPSJNOTMgMzJDMTAxIDQgNTcgNCA1MSAyMUM0MyA0NCAxMTMgMzAgMTA0IDYwQzk4IDgxIDU5IDc2IDMzIDY5QzcgNjIgMyA4MSAxNyA4NEMyNCA4NiAzMCA4MCAyNiA3NUMzNSA3OCAyNiA5MSAxNCA4NkMtNCA3OCAxMCA1NSAzNiA2MEM2MCA2NCA4OCA3OCA5MyA2MUM5OCA0NCAyOSA1NSAzOCAyNEM0Ni0zIDExMCAwIDEwMiAyOUM5OSAzOSA4NCAzOCA4NCAzMEM4NCAyNCA5MiAyMyA5MyAzMloiLz4KICA8IS0tIOG6ryAtLT4KICA8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0xMTIgMzlDMTEyIDI2IDE1MCAyMyAxNTAgNDBWNThRMTUwIDY1IDE1NyA1OUwxNTggNjFDMTUxIDcwIDE0MCA2OSAxMzggNjJDMTI3IDcyIDEwOSA2OCAxMDkgNTdDMTA5IDQ2IDEyMyA0NiAxMzggNDJWMzhDMTM4IDI3IDExOCAzMCAxMTggMzVDMTI3IDMzIDEyNyA0NSAxMTggNDVRMTEyIDQ1IDExMiAzOVpNMTM4IDQ1QzEyNSA0OSAxMjEgNTAgMTIxIDU3QzEyMSA2NiAxMzIgNjUgMTM4IDU5WiIvPgogIDxwYXRoIGQ9Ik0xMTYgMTVRMTMwIDI4IDE0NSAxNEMxNDIgMzAgMTE5IDMxIDExNiAxNVpNMTI3IDE1TDEzNiAzUTE0NiAxIDE0MiA3TDEyOSAxNloiLz4KICA8IS0tIGMgLS0+CiAgPHBhdGggZD0iTTE5NCA1NkMxODggNzQgMTU1IDcxIDE1NSA0OUMxNTUgMjYgMTkzIDIzIDE5MyAzOEMxOTMgNDcgMTgwIDQ2IDE4MSAzOEMxODMgMzAgMTY4IDI5IDE2OCA0OEMxNjggNjUgMTgyIDY5IDE5MiA1NVoiLz4KICA8IS0tIE4gLS0+CiAgPHBhdGggZD0iTTI4IDUyQzQ2IDQ4IDUyIDU1IDUyIDYwTDQ2IDU5UTQ0IDUzIDI4IDUyWk00NiA3M0w1MiA3NFYxMDlRNTIgMTI0IDYzIDEyNVYxMjdIMjhWMTI1UTQ2IDEyMyA0NiAxMDhaTTUxIDc0TDY4IDc2TDk5IDExMFY3OUwxMDQgNzdWMTI5SDEwMFpNOTMgNzlDMTA4IDY1IDEyNiA3MiAxMzkgNzJDMTI2IDc3IDEwOSA3MiA5NyA4MloiLz4KICA8cGF0aCBkPSJNMjMgOThDMTkgOTEgMTAgOTggMTYgMTA0QzI0IDExMyA0NSAxMDQgNTggOTVDNzcgODEgODcgNzkgOTEgODdDODkgODEgNzggODUgNjMgOTlDNDAgMTIwIDYgMTE4IDExIDEwMEMxMyA5MiAyMSA5MSAyMyA5OFoiLz4KICA8IS0tIGcgLS0+CiAgPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNMTQ5IDg4QzE1MiA4MCAxNjIgNzkgMTYyIDg1QzE2MiA5MCAxNTYgOTEgMTU0IDg3TDE1MSA5MEMxNjMgMTEwIDEyNiAxMTQgMTIxIDEwOEMxMTAgMTE4IDE0NSAxMDkgMTUzIDEyMEMxNzAgMTQyIDExMSAxNTUgMTA3IDEzNEMxMDYgMTMwIDExMCAxMjYgMTE3IDEyNEMxMDggMTIxIDEwOSAxMTEgMTE3IDEwN0M5NiA5MSAxMzIgNzMgMTQ5IDg4Wk0xMjUgOTZDMTI1IDExMSAxNDEgMTExIDE0MSA5NkMxNDEgODEgMTI1IDgxIDEyNSA5NlpNMTIxIDEyNUM5OSAxNDEgMTUwIDE0NiAxNDcgMTMyQzE0NiAxMjYgMTI5IDEyNyAxMjEgMTI1WiIvPgogIDwhLS0gaCBhbmQgaSAtLT4KICA8cGF0aCBkPSJNMTU4IDc0TDE3OCA2OVY5MEMxODYgNzkgMjA2IDgwIDIwNiA5NVYxMTdRMjA2IDEyMiAyMTIgMTIyVjEyNEgxODlWMTIyUTE5NCAxMjIgMTk0IDExN1Y5NUMxOTQgODMgMTgzIDg2IDE3OCA5NVYxMTdRMTc4IDEyMiAxODMgMTIyVjEyNEgxNjBWMTIyUTE2NiAxMjIgMTY2IDExN1Y4MVExNjYgNzUgMTU4IDc2Wk0yMTAgODZMMjI4IDgyVjExNlEyMjggMTIyIDIzNSAxMjJWMTI0SDIxMVYxMjJRMjE2IDEyMiAyMTYgMTE3VjkzUTIxNiA4OCAyMTAgODhaIi8+CiAgPHBhdGggZmlsbD0iI2IyN2EyYyIgZD0iTTIyMiA2MVEyMjMgNjkgMjMyIDcxUTIyMyA3MyAyMjIgODFRMjIwIDczIDIxMiA3MVEyMjAgNjkgMjIyIDYxWiIvPgogIDwhLS0gRW5ncmF2ZWQgdGVybWluYWwgLS0+CiAgPHBhdGggZD0iTTEyNCAxNDhDMTU1IDEzMyAxNjcgMTIyIDIwMSAxMzRDMjMyIDE0NSAyNDYgMTM4IDIzOSAxMjhDMjU0IDE0MCAyMzQgMTU2IDIwMyAxNDRDMTY0IDEyOSAxNjAgMTQyIDEyNCAxNDhaIi8+CiAgPHBhdGggZmlsbD0iI2FlNzAyZiIgZD0iTTE2MCAxNDlDMTcwIDEzNiAxODkgMTQxIDE4OSAxNDlDMTg5IDE1NyAxNzcgMTU2IDE4MCAxNTBDMTg0IDE1NCAxODkgMTQ4IDE4MiAxNDZRMTc0IDE0MiAxNjAgMTQ5WiIvPgo8L3N2Zz4K" alt="Sắc Nghi" width="88"><h1>${tr('Xăm ngày mới','Today’s message')}</h1>
+ ${card?`<div class="xamLeaf" tabindex="-1" aria-live="polite">
+ <small>${groupSN(i)} · ${card[0]} / 60</small><h2>${esc(card[1])}</h2><p>${esc(card[2])}</p><em><span>${tr('Lời gửi hôm nay','Today’s reflection')}</span>${esc(card[3])}</em></div>
+ <button data-card-copy>${tr('Sao chép','Copy')}</button><button data-card-image>${tr('Tải ảnh','Save image')}</button><button data-card-share>${tr('Chia sẻ','Share')}</button>
+ <p><button data-card-back>${tr('Về ống xăm','Back to the jar')}</button></p>`:`
+ <p class="intentSN" role="status">${again?tr('Thẻ hôm nay vẫn ở đây.','Your card is here.'):tr('Thở chậm một nhịp, nghĩ về điều bạn đang mong.','Take a slow breath and bring a wish to mind.')}</p>
+ <div class="sceneSN"><button class="jarSN" data-jar aria-label="${draw}">${art}</button>
+ <div class="stickSN" aria-hidden="true" hidden><b></b><span>✧</span></div></div>
+ <button data-card-draw>${draw}</button>
+ ${again?'':`<div class="optionsSN"><button data-tone aria-pressed="${toneSN}">${toneLabelSN()}</button>
+ ${motion?`<button data-motion>${tr('Bật lắc điện thoại','Enable shake')}</button>`:''}</div>`}`}
+ <p class="xamFoot">${tr('Mỗi ngày một thẻ để suy ngẫm. Thẻ không dự đoán tương lai.','One reflection per day. Cards do not predict the future.')}</p></div>`
+}
+function todayStickSN(){
+ const s=readLocal('xam-sn',{})
+ return Number.isInteger(s?.index)&&interact.cards[s.index]?s:{}
+}
+let toneSN=true,woodAudioSN
+function toneLabelSN(){return toneSN?tr('Âm thanh bật','Sound on'):tr('Âm thanh tắt','Sound off')}
+function prepareWoodSN(){
+ if(!toneSN || !window.AudioContext)return
+ try{
+  woodAudioSN??=new AudioContext()
+  if(woodAudioSN.state==='suspended')woodAudioSN.resume().catch(()=>{})
+ }catch{}
+}
+function clatterSN(){
+ prepareWoodSN()
+ const ctx=woodAudioSN
+ if(!toneSN||!ctx)return
+ for(const t of [0,.04,.17,.2,.31,.48,.52,.66,.8,.84,1.04]){
+  const start=ctx.currentTime+t, pitch=630+Math.random()*480
+  for(const ratio of [1,2.63]){
+   const osc=ctx.createOscillator(),gain=ctx.createGain()
+   osc.frequency.value=pitch*ratio
+   gain.gain.setValueAtTime(.075/ratio,start)
+   gain.gain.exponentialRampToValueAtTime(.0001,start+.075)
+   osc.connect(gain).connect(ctx.destination)
+   osc.start(start);osc.stop(start+.08)
+  }
+ }
+}
+const motionStopsSN=new WeakMap()
+async function listenShakeSN(box,b){
+ const status=box.querySelector('.intentSN')
+ b.disabled=true
+ try{
+  prepareWoodSN()
+  if(DeviceMotionEvent.requestPermission && await DeviceMotionEvent.requestPermission()!=='granted')throw Error()
+  if(!box.isConnected||box.dataset.busy)return
+  let prev,hits=0,last=0
+  function shake(e){
+   if(!box.isConnected)return stop()
+   const a=e.accelerationIncludingGravity
+   if(!a||a.x==null)return
+   const now=performance.now()
+   if(prev&&now-last>90&&Math.hypot(a.x-prev.x,a.y-prev.y,a.z-prev.z)>12){
+    hits=now-last<800?hits+1:1
+    last=now
+    if(hits>=2 && !document.hidden)drawStickSN(box)
+   }
+   prev=a
+  }
+  function stop(){
+   clearTimeout(timer)
+   window.removeEventListener('devicemotion',shake)
+   observer.disconnect()
+   motionStopsSN.delete(box)
+  }
+  const observer=new MutationObserver(()=>{if(!box.isConnected)stop()})
+  observer.observe(main,{childList:true,subtree:true})
+  const timer=setTimeout(()=>{stop();b.disabled=false;status.textContent=tr('Chạm vào ống để xin thẻ.','Tap the jar to draw.')},15000)
+  motionStopsSN.set(box,stop)
+  window.addEventListener('devicemotion',shake)
+  status.textContent=tr('Lắc nhẹ điện thoại hoặc chạm vào ống xăm.','Shake gently or tap the jar.')
+ }catch{
+  if(!box.dataset.busy)status.textContent=tr('Không bật được cảm biến. Chạm vào ống để xin thẻ.','Motion unavailable. Tap the jar to draw.')
+  b.hidden=true
+ }
+}
+function openLeafSN(box){
+ box.outerHTML=dailySN()
+ main.querySelector('.xamLeaf')?.focus({preventScroll:true})
+}
+function drawStickSN(box){
+ if(!box.isConnected||box.dataset.busy)return
+ motionStopsSN.get(box)?.()
+ const last=todayStickSN(),date=cardDate()
+ if(last.date===date)return openLeafSN(box)
+ const count=interact.cards.length
+ const index=last.index==null?Math.floor(Math.random()*count):(last.index+1+Math.floor(Math.random()*(count-1)))%count
+ setLocal('xam-sn',{date,index})
+ box.dataset.busy='1'
+ const button=box.querySelector('[data-card-draw]'),status=box.querySelector('.intentSN')
+ box.querySelector('.optionsSN')?.remove()
+ box.querySelector('[data-jar]').disabled=button.disabled=true
+ status.textContent=tr('Đang gieo xăm…','Drawing…')
+ box.classList.add('castingSN')
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+ setTimeout(()=>{
+  if(!box.isConnected)return
+  const stick=box.querySelector('.stickSN'),number=interact.cards[index][0]
+  stick.querySelector('b').textContent=number
+  stick.hidden=false
+  box.classList.add('chosenSN')
+  status.textContent=tr('Bạn đã rút được thẻ số ','You drew card ')+number
+  button.textContent=tr('Mở lời nhắn','Reveal message')
+  button.disabled=false
+  button.focus({preventScroll:true})
+ },reduced?0:1120)
+ clatterSN()
+}
+let holdTimerSN
+main.addEventListener('pointerdown',e=>{
+ const jar=e.target.closest('[data-jar]')
+ if(!jar||e.button!==0||jar.disabled)return
+ clearTimeout(holdTimerSN)
+ const box=jar.closest('.dailySN')
+ holdTimerSN=setTimeout(()=>{if(box?.isConnected)drawStickSN(box)},450)
+})
+for(const event of ['pointerup','pointercancel','pointerleave'])main.addEventListener(event,()=>clearTimeout(holdTimerSN))
+async function imageSN(i){
+ const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1350
+ const c=canvas.getContext('2d'),card=interact.cards[i]
+ c.fillStyle='#fbf6e9';c.fillRect(0,0,1080,1350)
+ c.strokeStyle='#ad7933';c.lineWidth=4
+ for(const n of [39,50])c.strokeRect(n,n,1080-2*n,1350-2*n)
+ c.textAlign='center'
+ const line=(value,y,size,color='#81221b')=>{c.fillStyle=color;c.font='bold '+size+'px "Times New Roman","Noto Serif","Liberation Serif",serif';while(size>30&&c.measureText(value).width>895)c.font=c.font.replace(size+'px',(--size)+'px');c.fillText(value,540,y,895)}
+ const logo=new Image();logo.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTAgMTU4IiBmaWxsPSIjODEyODFmIj4KICA8dGl0bGU+U+G6r2MgTmdoaTwvdGl0bGU+CiAgPCEtLSBTIGFuZCB0aGUgbG93IHN3ZWVwIGFjcm9zcyB0aGUgTiAtLT4KICA8cGF0aCBkPSJNOTMgMzJDMTAxIDQgNTcgNCA1MSAyMUM0MyA0NCAxMTMgMzAgMTA0IDYwQzk4IDgxIDU5IDc2IDMzIDY5QzcgNjIgMyA4MSAxNyA4NEMyNCA4NiAzMCA4MCAyNiA3NUMzNSA3OCAyNiA5MSAxNCA4NkMtNCA3OCAxMCA1NSAzNiA2MEM2MCA2NCA4OCA3OCA5MyA2MUM5OCA0NCAyOSA1NSAzOCAyNEM0Ni0zIDExMCAwIDEwMiAyOUM5OSAzOSA4NCAzOCA4NCAzMEM4NCAyNCA5MiAyMyA5MyAzMloiLz4KICA8IS0tIOG6ryAtLT4KICA8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0xMTIgMzlDMTEyIDI2IDE1MCAyMyAxNTAgNDBWNThRMTUwIDY1IDE1NyA1OUwxNTggNjFDMTUxIDcwIDE0MCA2OSAxMzggNjJDMTI3IDcyIDEwOSA2OCAxMDkgNTdDMTA5IDQ2IDEyMyA0NiAxMzggNDJWMzhDMTM4IDI3IDExOCAzMCAxMTggMzVDMTI3IDMzIDEyNyA0NSAxMTggNDVRMTEyIDQ1IDExMiAzOVpNMTM4IDQ1QzEyNSA0OSAxMjEgNTAgMTIxIDU3QzEyMSA2NiAxMzIgNjUgMTM4IDU5WiIvPgogIDxwYXRoIGQ9Ik0xMTYgMTVRMTMwIDI4IDE0NSAxNEMxNDIgMzAgMTE5IDMxIDExNiAxNVpNMTI3IDE1TDEzNiAzUTE0NiAxIDE0MiA3TDEyOSAxNloiLz4KICA8IS0tIGMgLS0+CiAgPHBhdGggZD0iTTE5NCA1NkMxODggNzQgMTU1IDcxIDE1NSA0OUMxNTUgMjYgMTkzIDIzIDE5MyAzOEMxOTMgNDcgMTgwIDQ2IDE4MSAzOEMxODMgMzAgMTY4IDI5IDE2OCA0OEMxNjggNjUgMTgyIDY5IDE5MiA1NVoiLz4KICA8IS0tIE4gLS0+CiAgPHBhdGggZD0iTTI4IDUyQzQ2IDQ4IDUyIDU1IDUyIDYwTDQ2IDU5UTQ0IDUzIDI4IDUyWk00NiA3M0w1MiA3NFYxMDlRNTIgMTI0IDYzIDEyNVYxMjdIMjhWMTI1UTQ2IDEyMyA0NiAxMDhaTTUxIDc0TDY4IDc2TDk5IDExMFY3OUwxMDQgNzdWMTI5SDEwMFpNOTMgNzlDMTA4IDY1IDEyNiA3MiAxMzkgNzJDMTI2IDc3IDEwOSA3MiA5NyA4MloiLz4KICA8cGF0aCBkPSJNMjMgOThDMTkgOTEgMTAgOTggMTYgMTA0QzI0IDExMyA0NSAxMDQgNTggOTVDNzcgODEgODcgNzkgOTEgODdDODkgODEgNzggODUgNjMgOTlDNDAgMTIwIDYgMTE4IDExIDEwMEMxMyA5MiAyMSA5MSAyMyA5OFoiLz4KICA8IS0tIGcgLS0+CiAgPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNMTQ5IDg4QzE1MiA4MCAxNjIgNzkgMTYyIDg1QzE2MiA5MCAxNTYgOTEgMTU0IDg3TDE1MSA5MEMxNjMgMTEwIDEyNiAxMTQgMTIxIDEwOEMxMTAgMTE4IDE0NSAxMDkgMTUzIDEyMEMxNzAgMTQyIDExMSAxNTUgMTA3IDEzNEMxMDYgMTMwIDExMCAxMjYgMTE3IDEyNEMxMDggMTIxIDEwOSAxMTEgMTE3IDEwN0M5NiA5MSAxMzIgNzMgMTQ5IDg4Wk0xMjUgOTZDMTI1IDExMSAxNDEgMTExIDE0MSA5NkMxNDEgODEgMTI1IDgxIDEyNSA5NlpNMTIxIDEyNUM5OSAxNDEgMTUwIDE0NiAxNDcgMTMyQzE0NiAxMjYgMTI5IDEyNyAxMjEgMTI1WiIvPgogIDwhLS0gaCBhbmQgaSAtLT4KICA8cGF0aCBkPSJNMTU4IDc0TDE3OCA2OVY5MEMxODYgNzkgMjA2IDgwIDIwNiA5NVYxMTdRMjA2IDEyMiAyMTIgMTIyVjEyNEgxODlWMTIyUTE5NCAxMjIgMTk0IDExN1Y5NUMxOTQgODMgMTgzIDg2IDE3OCA5NVYxMTdRMTc4IDEyMiAxODMgMTIyVjEyNEgxNjBWMTIyUTE2NiAxMjIgMTY2IDExN1Y4MVExNjYgNzUgMTU4IDc2Wk0yMTAgODZMMjI4IDgyVjExNlEyMjggMTIyIDIzNSAxMjJWMTI0SDIxMVYxMjJRMjE2IDEyMiAyMTYgMTE3VjkzUTIxNiA4OCAyMTAgODhaIi8+CiAgPHBhdGggZmlsbD0iI2IyN2EyYyIgZD0iTTIyMiA2MVEyMjMgNjkgMjMyIDcxUTIyMyA3MyAyMjIgODFRMjIwIDczIDIxMiA3MVEyMjAgNjkgMjIyIDYxWiIvPgogIDwhLS0gRW5ncmF2ZWQgdGVybWluYWwgLS0+CiAgPHBhdGggZD0iTTEyNCAxNDhDMTU1IDEzMyAxNjcgMTIyIDIwMSAxMzRDMjMyIDE0NSAyNDYgMTM4IDIzOSAxMjhDMjU0IDE0MCAyMzQgMTU2IDIwMyAxNDRDMTY0IDEyOSAxNjAgMTQyIDEyNCAxNDhaIi8+CiAgPHBhdGggZmlsbD0iI2FlNzAyZiIgZD0iTTE2MCAxNDlDMTcwIDEzNiAxODkgMTQxIDE4OSAxNDlDMTg5IDE1NyAxNzcgMTU2IDE4MCAxNTBDMTg0IDE1NCAxODkgMTQ4IDE4MiAxNDZRMTc0IDE0MiAxNjAgMTQ5WiIvPgo8L3N2Zz4K'
+ try{await logo.decode();if(location.protocol!=='file:')c.drawImage(logo,433,110,214,136);else line('Sắc Nghi',200,80)}catch{line('Sắc Nghi',200,80)}
+ line('XĂM NGÀY MỚI     /     '+card[0],330,33);line(card[1],492,86)
+ let y=620
+ for(const [j,t] of card.slice(2).entries()){
+  c.fillStyle=j?'#882f23':'#2f251d';c.font=(j?'italic ':'')+'44px "Times New Roman","Noto Serif","Liberation Serif",serif'
+  let s=''
+  for(const w of t.split(' ')){if(c.measureText(s+' '+w).width>850){c.fillText(s,540,y);y+=61;s=''}s=(s+' '+w).trim()}
+  c.fillText(s,540,y);y+=112
+ }
+ line('SẮC NGHI    ·    MỘT THẺ NHỎ, MỘT LỜI HAY',1245,26)
+ canvas.toBlob(blob=>saveSeasonFile('Sac-Nghi-'+card[0]+'.png','image/png',blob))
+}
+main.addEventListener('click',async e=>{
+ const b=e.target.closest('button'),box=b?.closest('.dailySN');if(!box)return
+ const d=b.dataset,i=+box.dataset.daily
+ if('tone'in d){toneSN=!toneSN;b.textContent=toneLabelSN();b.setAttribute('aria-pressed',toneSN);return}
+ if('motion'in d)return listenShakeSN(box,b)
+ if('cardDraw'in d&&box.classList.contains('chosenSN'))return openLeafSN(box)
+ if('cardDraw'in d||'jar'in d)return drawStickSN(box)
+ if('cardBack'in d){box.outerHTML=dailySN(true);return}
+ const text='Sắc Nghi · Xăm ngày mới\n'+interact.cards[i].slice(1).join('\n\n')
+ if('cardCopy'in d)copySN(text,b)
+ if('cardImage'in d)imageSN(i)
+ if('cardShare'in d){
+  if(navigator.share)try{await navigator.share({text})}catch(err){if(err.name!=='AbortError')copySN(text,b)}
+  else copySN(text,b)
+ }
+})
+
+main.innerHTML=dailySN()</script></body></html>

@@ -1,0 +1,54 @@
+.reader-rail{position:sticky;top:calc(50vh - 115px);height:0;z-index:10;text-align:left;pointer-events:none}
+.rail-content{pointer-events:auto;width:56px;display:flex;align-items:center;flex-direction:column;border:1px solid #0000000b;border-radius:32px;background:white;box-shadow:0 5px 14px #28201021;padding:5px 0}
+.rail-content button{outline-offset:2px;background:none;cursor:pointer;color:#292929;position:relative;font-size:23px;width:52px;height:54px;display:grid;place-items:center;border:none;padding:0}
+.rail-content button+button:before{content:"";position:absolute;top:0;width:24px;height:1px;background:#e7e6e4}
+.rail-content button:hover{color:#8b3124}
+.rail-content button[aria-pressed=true] svg{fill:#8b3124;color:#8b3124}
+.rail-content [data-tool=react] svg{width:29px;height:29px}
+.newsTools [data-save][hidden],.reader-controls [data-save][hidden]{display:none!important}
+.sn-action{width:min(490px,100%);margin:auto;overflow-wrap:anywhere;color:#243932;font:16px/1.55 var(--sans)}
+.sn-action h3{font:600 22px/1.38 var(--serif);margin:0 0 16px}
+.sn-action p{margin:14px 0;font-size:14px}
+.sn-action :is(input,textarea){display:block;width:100%;border:1px solid #cabfa9;border-radius:5px;font:inherit;padding:12px;margin:12px 0;background:white;color:#242421}
+.sn-action textarea{min-height:110px;resize:vertical}
+.sn-action :is(a,button){background:#164c45;color:#fff;padding:10px 14px;border:0;border-radius:6px;cursor:pointer;font:500 14px/1.45 var(--sans)}
+.sn-action .network,.reaction-row{display:flex;gap:8px;flex-wrap:wrap}
+.sn-action .reaction-row button{flex:1;white-space:nowrap;background:#f4ecdd;color:#3d3424;padding:10px}
+.sn-action .reaction-row button:is(:hover,[aria-pressed=true]){box-shadow:inset 0 0 0 2px #983b21}
+.reaction-row span{display:block;font-size:30px}
+.notes-list>div{border-top:1px solid #ccbfa9;padding:12px 0;margin-top:12px}
+.notes-list p{white-space:pre-wrap;font-size:16px}
+.notes-list button{background:none;padding:0;color:#8a3525}
+@media(min-width:1240px) and (min-height:590px){
+ .rail-content button:is(:hover,:focus-visible):after{content:attr(data-label);position:absolute;left:55px;background:#232b28;color:white;font:13px/1.5 var(--sans);padding:5px 9px;border-radius:5px;white-space:nowrap}
+ .reader-rail{margin-left:-26px}
+ .news>.stories,.news>.section-header{margin-inline:6%}
+ .gold-edition .reader .article-layout{width:calc(100% - 120px)}
+}
+@media screen and (min-width:761px) and (max-width:1169px){
+ body.gold-edition article.shell:is(.news,.reader):has(.reader-rail){padding-left:70px}
+ .reader-rail{margin-left:-70px}
+}
+@media screen and (min-width:761px){
+ .reader-rail{top:max(80px,calc(50vh - 155px))}
+ .rail-content button{height:clamp(36px,calc((100dvh - 108px)/6),54px)}
+}
+@media(max-width:760px),(pointer:coarse) and (max-height:540px) and (max-width:1024px){
+ body.gold-edition article.shell:is(.news,.reader):has(.reader-rail){padding-left:0}
+
+ .reader-rail{position:sticky;top:80px;height:auto;display:flex;justify-content:center;margin:0 auto 22px}
+ .rail-content{width:min(340px,100%);flex-direction:row;padding:0 4px;justify-content:space-evenly}
+ .rail-content button{height:45px}
+ .rail-content button+button:before{left:0;top:12px;width:1px;height:21px}
+ .rail-content button svg{height:22px;width:22px}
+ .news .prose h2,.reader .article-body h2,.reader .article-body details{scroll-margin-top:148px}
+}
+@media(max-height:500px) and (max-width:760px),(pointer:coarse) and (max-height:540px) and (max-width:1024px){.reader-rail{position:static}}
+@media print{
+ body:has(.reader-rail) :is(.reader-rail,.masthead,.footer,.reader-controls,.newsTools,.article-toc,.progress,.sn-contact,dialog,.newsIndex,.reader-quiz,.stories,.section-header,.next-read,.travel-nav,.tray,.playBox button,.article-trail,.rite-film,.skip){display:none!important}
+ body:has(.reader-rail),body:has(.reader-rail) main{background:white!important;color:black!important}
+ .gold-edition .reader .article-layout,.news,.reader{width:100%!important;display:block!important;padding:0!important}
+ .article-body>p,.news .prose>p{font-size:11pt!important;line-height:1.55!important}
+ .news figure,.reader figure{break-inside:avoid}h2,h1{break-after:avoid}
+}
+@media print{.next-reading,.article-heritage,.rite-film,.reader-quiz{display:none!important}}

@@ -1,0 +1,1 @@
+document.documentElement.classList.toggle('dark',location.search.includes('night=1'))

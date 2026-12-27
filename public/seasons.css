@@ -1,0 +1,113 @@
+.yearWheel{--vin:#7c291d;display:grid;grid-template-columns:43% 57%;background:linear-gradient(110deg,#efe0bd,#fcf6e7);border-block:1px solid var(--line);align-items:center;margin:36px auto 56px;isolation:isolate}
+.yearArt{display:grid;place-items:center;background:radial-gradient(ellipse at center,#d4b47680,transparent 72%);padding:28px 14px}
+.dial{width:min(100%,402px);aspect-ratio:1;position:relative;border-radius:50%;border:2px solid #ae8049;outline:1px solid #b18852;outline-offset:6px;background:#f6e6be;box-shadow:0 12px 30px #75461528}
+.dial:before{content:'';position:absolute;z-index:2;top:-13px;left:50%;transform:translateX(-50%);border:9px solid transparent;border-top-color:#943325}
+.bronze{position:absolute;inset:18%;background:linear-gradient(#671f1dc9,#671f1deb),url(assets/ngoc-lu-motif.webp) center/cover;border-radius:50%;border:5px double #dfb474;transform:rotate(var(--angle));transition:transform .7s ease}
+.dial button,.yearHeading button{cursor:pointer;color:var(--vin);border:0;background:none;font-family:var(--sans)}
+.dial [data-month]{position:absolute;width:17%;height:17%;left:41.5%;top:41.5%;display:grid;place-items:center;transform:rotate(calc(var(--angle) + var(--i)*30deg)) translateY(-241%);border-radius:50%;transition:transform .65s cubic-bezier(.23,.64,.26,1),background .25s;font-weight:600;font-size:clamp(12px,1.1vw,16px);padding:0}
+.dial [data-month] span{transform:rotate(calc(-1 * var(--angle) - var(--i)*30deg));transition:transform .65s cubic-bezier(.23,.64,.26,1)}
+.dial [data-month]:hover{background:#edcc91}
+.dial [data-month][aria-pressed=true]{background:#822a20;color:#fff2cf;box-shadow:inset 0 0 0 3px #efcf91}
+.yearCore{position:absolute;inset:22%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;text-align:center}
+.yearCore small{font:600 11px var(--sans);letter-spacing:.2em;text-transform:uppercase}
+.yearCore strong{font:600 clamp(19px,2.05vw,31px) var(--serif);letter-spacing:-.04em}
+.yearCore [data-now]{border-top:1px solid #f9daa088;padding:10px 2px 5px;font:500 13px var(--sans)}
+body .yearCore :is(button,small,strong),.night body main .yearCore :is(button,small,strong){color:#ffebbb}
+.yearInfo{padding:26px clamp(24px,3vw,56px) 26px 15px;min-width:0}
+.yearHeading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.yearHeading h2{margin:0;font:600 clamp(24px,2.5vw,38px)/1.25 var(--serif);letter-spacing:-.045em}
+.yearHeading>div{display:flex;gap:6px}
+.yearHeading button{width:36px;height:36px;border:1px solid #b79463;border-radius:50%;font:24px/1 var(--serif);padding-bottom:4px}
+.yearReads h3{font:600 16px/1.4 var(--sans);margin:12px 0 18px;color:var(--red)}
+.yearReads a{display:grid;grid-template-columns:98px 1fr auto;align-items:center;gap:16px;padding:12px 0;border-top:1px solid #a786555e;font:600 clamp(15px,1.18vw,19px)/1.45 var(--serif);color:var(--ink)}
+.yearReads a:hover,.yearReads a b{color:var(--red)}
+.yearReads img{width:100%;aspect-ratio:1.55;object-fit:cover}
+.yearReads small{display:block;color:var(--muted);line-height:1.4}
+.studioBox{max-width:740px;margin:24px auto;border:1px solid var(--line);padding:0 20px;background:#bd90430a;font:15px/1.6 var(--sans);scroll-margin-top:135px;color:var(--ink)}
+.collection>.studioBox{max-width:940px}
+.studioBox summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;padding:15px 0;gap:12px}
+.studioBox summary::-webkit-details-marker{display:none}
+.studioBox summary b{display:block;font:600 clamp(21px,2vw,28px)/1.35 var(--serif);letter-spacing:-.025em}
+.studioBox small{font:600 11px/1.5 var(--sans);color:var(--red);text-transform:uppercase;letter-spacing:.09em}
+.studioPlus{width:36px;height:36px;flex:none;border:1px solid var(--line);border-radius:50%;text-align:center;font:24px/34px var(--sans);color:var(--red)}
+.studioBox[open] .studioPlus{transform:rotate(45deg)}
+.studioBox p.studioNote{font:15px/1.6 var(--sans);margin:0 0 16px;color:var(--muted)}
+.studioRelated{display:grid;padding:14px 0;gap:8px;font:500 14px/1.5 var(--sans);color:var(--red)}
+.studioRelated:empty{display:none}
+.woodStory{display:grid;grid-template-columns:57% 1fr;gap:22px;align-items:start}
+.woodStage{position:sticky;top:140px;background:var(--paper);padding-bottom:10px}
+.woodFrame{position:relative;aspect-ratio:1.25;background:#392317}
+.woodFrame img{position:absolute;inset:0;opacity:0;transition:opacity .45s ease;height:100%;width:100%;object-fit:contain}
+.woodFrame img.active{opacity:1}
+.frameNav{display:flex;gap:4px;margin:8px 0}
+.frameNav button{flex:1;background:none;border:0;border-bottom:3px solid var(--line);font:600 14px var(--sans);padding:8px;cursor:pointer;color:var(--muted)}
+.frameNav button[aria-pressed=true]{border-color:var(--red);color:var(--red)}
+.woodStage small{font:italic 13px/1.35 var(--serif);letter-spacing:0;text-transform:none;color:var(--muted)}
+.steps section{padding:30px 0;border-top:1px solid var(--line)}
+.steps h3{font:600 22px/1.32 var(--serif);margin:8px 0}
+.steps p{margin:0;font:16px/1.68 var(--serif)}
+.altarScene{position:relative;isolation:isolate;overflow:hidden;border-radius:6px}
+.altarScene>svg{width:100%;display:block}
+.altarGame button{font:500 14px/1.5 var(--sans);cursor:pointer;color:var(--ink);background:none;border:1px solid var(--line);padding:8px;border-radius:6px}
+.altarGame button[data-piece]{touch-action:none;user-select:none;cursor:grab}
+.altarScene button[data-piece]{position:absolute;transform:translate(-50%,-96%);width:14%;background:none;border:0;padding:0;filter:drop-shadow(2px 4px 3px #39140688)}
+.altarScene button[data-piece="4"]{width:18%}
+.altarScene button[aria-pressed=true]{filter:drop-shadow(0 0 4px #ffe784)}
+.altarScene button svg{display:block;width:100%}
+.altarGame .objects{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0}
+.objects button svg{display:block;width:48px;max-width:100%;margin:auto}
+.objects button[aria-pressed=true]{border-color:var(--red);background:#b9893222}
+.pieceDrag{position:fixed;z-index:1000;transform:translate(-50%,-60%);pointer-events:none;width:70px}
+.roomActions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.roomActions button:first-child{background:#79281d;color:white}
+.roomActions button:disabled{opacity:.5}
+.objectNote{border-left:3px solid var(--red);padding:6px 12px}
+.night .yearWheel{background:#28241f}
+.night body main .dial [data-month] span{color:#78281e}
+.night body main .dial [data-month][aria-pressed=true] span{color:#fff1cf}
+@media(max-width:850px){
+.yearWheel{grid-template-columns:100%}.yearArt{padding:28px 16px 10px}.yearInfo{padding:22px 16px}.yearReads a{grid-template-columns:76px 1fr;gap:12px}.yearReads a b{display:none}
+.yearCore strong{font-size:clamp(16px,5vw,23px)}.yearCore [data-now]{font-size:11px}.yearHeading button{width:32px;height:32px}
+}
+@media(max-width:700px){
+.studioBox{padding:0 10px}.woodStory{display:block}.woodStage{top:135px;z-index:4;padding-top:4px}.woodFrame{height:min(27vh,245px);aspect-ratio:auto}.steps section{padding:26px 0}.steps p{font-size:15px}
+.altarGame .objects{gap:3px}.altarGame .objects button{font-size:12px;padding:5px 1px}.roomActions button{font-size:13px;padding:7px}.studioBox summary b{font-size:20px}
+}
+@media(prefers-reduced-motion:reduce){.dial *,.woodFrame img{transition:none!important}}
+@media print{.studioBox,.yearWheel{display:none}}
+.yearWheel{scroll-margin-top:105px}
+.dial.waiting *{transition:none}
+@media(min-width:701px){.steps section{padding:21px 0}.steps section[data-current=true] h3{color:var(--red)}}
+@media(max-height:650px) and (max-width:700px){.woodStage{position:static}.woodFrame{height:190px}}
+.altarGame button:focus-visible,.yearWheel button:focus-visible,.woodStory button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.yearWheel{grid-template-columns:38% 62%;margin:28px 0 40px}
+.yearArt .dial{max-width:322px}
+.yearWheel .yearCore strong{font-size:clamp(17px,1.7vw,24px)}
+.yearWheel .yearHeading h2{font-size:clamp(24px,2.2vw,34px)}
+.yearInfo .dialHelp{font:14px/1.5 var(--sans);color:var(--muted);margin:7px 0 14px}
+.seasonTools,.moreSeason{font:14px/1.5 var(--sans);color:var(--ink)}
+.seasonTools button,.moreSeason summary,.seasonLinks summary{cursor:pointer;font:500 14px/1.5 var(--sans);background:none;color:var(--red);border:none;padding:0}
+.eventTabs,.seasonLinks{display:flex;gap:6px;flex-wrap:wrap}
+.eventTabs button{color:var(--ink);border:1px solid var(--line);padding:6px 10px;border-radius:6px;font-size:13px}
+.eventTabs button[aria-pressed=true]{background:#812d20;color:#fff6de!important;border-color:#812d20}
+.occasion{margin:13px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-left:3px solid var(--red);padding:11px 14px;background:var(--paper)}
+.occasion strong{font:600 clamp(19px,1.7vw,25px)/1.3 var(--serif);display:block;margin-bottom:5px}
+.occasion b{color:var(--jade);display:block;font-size:16px;margin-bottom:4px}
+.occasion>div:last-child{text-align:right}
+.seasonTools .seasonLinks>a{display:inline-block;color:var(--jade);border:0;padding:0;font:600 14px/1.5 var(--sans)}
+.seasonLinks{justify-content:space-between;gap:12px;align-items:center}
+.seasonLinks details[open]{width:100%;padding:10px;background:var(--paper)}
+.seasonLinks label{display:block;margin-top:10px}
+.seasonLinks textarea{display:block;border:1px solid var(--line);padding:8px;font:16px/1.5 var(--serif);background:transparent;color:inherit;width:100%;margin:8px 0}
+.seasonLinks details button{margin-right:14px;text-decoration:underline}
+.seasonTools output:not(:empty){display:block;font-size:13px;margin:8px 0;color:var(--muted)}
+.seasonTools .nextDate{font-size:13px;margin-top:14px;text-align:left}
+.moreSeason{border-top:1px solid var(--line);margin-top:13px;padding-top:10px}
+.moreSeason summary{color:var(--ink)}
+.yearArt{align-self:start;position:sticky;top:74px}
+@media(max-width:850px){
+.yearWheel{grid-template-columns:100%}.yearArt{position:static;padding:24px 14px 0}.yearArt .dial{width:min(246px,94%)}.yearInfo{padding:20px 14px}
+.occasion{gap:8px}.occasion>div:last-child{display:flex;align-items:center;justify-content:space-between;gap:9px;width:100%;flex-wrap:wrap;text-align:left}.occasion b{margin:0;font-size:14px}
+.seasonTools .eventTabs button{font-size:12px}.seasonLinks{gap:9px}
+.yearHeading h2{font-size:22px}.yearCore [data-now]{font-size:11px}
+}
